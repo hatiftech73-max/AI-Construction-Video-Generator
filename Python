@@ -1,0 +1,42 @@
+
+"""
+AI Construction Video Generator
+A simple tool for creating realistic construction video prompts.
+"""
+
+def generate_construction_prompt(project, duration=90):
+    return f"""
+Create a realistic {duration}-second AI construction video.
+
+PROJECT: {project}
+
+SCENES:
+1. Show the original construction site.
+2. Prepare and clear the ground.
+3. Show workers and construction equipment.
+4. Build the main structure step by step.
+5. Add realistic construction details.
+6. Show the completed project.
+
+STYLE:
+- Photorealistic visuals
+- Consistent workers and clothing
+- Realistic construction materials
+- Smooth cinematic camera movements
+- Natural lighting
+- Accurate construction progression
+
+AUDIO:
+Include a professional male narrator explaining
+each construction stage with synchronized dialogue.
+"""
+
+if __name__ == "__main__":
+    project = input("Enter construction project: ")
+    duration = input("Enter video duration in seconds (default 90): ")
+
+    try:
+        duration = int(duration) if duration.strip() else 90
+        print(generate_construction_prompt(project, duration))
+    except ValueError:
+        print("Please enter a valid duration.")
